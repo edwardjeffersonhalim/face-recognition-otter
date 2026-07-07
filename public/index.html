@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Otter Face Clock Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      var Module = {
+        onRuntimeInitialized() {
+          window.dispatchEvent(new Event("opencv-ready"));
+        }
+      };
+    </script>
+    <script async src="/opencv/opencv.js"></script>
+    <script src="/vendor/ort/ort.min.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="camera-panel">
+        <header class="topbar">
+          <div>
+            <h1>Face Clock Demo</h1>
+            <p>Clock in vs clock out face comparison using YuNet + SFace.</p>
+          </div>
+          <div id="runtimeBadge" class="badge badge-wait">Loading OpenCV</div>
+        </header>
+
+        <div class="camera-wrap">
+          <video id="camera" autoplay playsinline muted></video>
+          <div id="cameraGuide" class="camera-guide guide-wait" aria-hidden="true">
+            <div class="face-oval"></div>
+            <span class="corner corner-tl"></span>
+            <span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span>
+            <span class="corner corner-br"></span>
+          </div>
+          <canvas id="overlay"></canvas>
+          <div id="gateInstruction" class="gate-instruction">Align your face inside the guide</div>
+          <div id="gatePill" class="gate-pill">Waiting for camera</div>
+        </div>
+
+        <div class="controls">
+          <button id="startCameraBtn" type="button">Start Camera</button>
+          <button id="captureInBtn" type="button" disabled>Capture Clock In</button>
+          <button id="captureOutBtn" type="button" disabled>Capture Clock Out</button>
+          <button id="compareBtn" type="button" disabled>Compare Faces</button>
+        </div>
+
+        <div class="threshold-row">
+          <label for="thresholdInput">Similarity threshold</label>
+          <input id="thresholdInput" type="range" min="0.35" max="0.95" value="0.72" step="0.01" />
+          <output id="thresholdValue">0.72</output>
+        </div>
+
+        <p id="statusText" class="status-text">Load models and start the camera.</p>
+      </section>
+
+      <section class="results-grid">
+        <article class="shot">
+          <div class="shot-head">
+            <h2>Clock In</h2>
+            <span id="clockInState" class="mini-state">Empty</span>
+          </div>
+          <canvas id="clockInCanvas"></canvas>
+          <ul id="clockInIssues" class="issues"></ul>
+        </article>
+
+        <article class="shot">
+          <div class="shot-head">
+            <h2>Clock Out</h2>
+            <span id="clockOutState" class="mini-state">Empty</span>
+          </div>
+          <canvas id="clockOutCanvas"></canvas>
+          <ul id="clockOutIssues" class="issues"></ul>
+        </article>
+
+        <article class="result-panel">
+          <h2>Result</h2>
+          <div id="finalResult" class="final-result rejected">REJECTED</div>
+          <dl>
+            <div>
+              <dt>Similarity</dt>
+              <dd id="similarityValue">-</dd>
+            </div>
+            <div>
+              <dt>Distance</dt>
+              <dd id="distanceValue">-</dd>
+            </div>
+            <div>
+              <dt>Recognition path</dt>
+              <dd id="recognitionPath">-</dd>
+            </div>
+          </dl>
+          <div class="aligned-grid">
+            <div>
+              <span>Aligned In</span>
+              <canvas id="alignedInCanvas"></canvas>
+            </div>
+            <div>
+              <span>Aligned Out</span>
+              <canvas id="alignedOutCanvas"></canvas>
+            </div>
+          </div>
+          <button id="exportBtn" type="button" disabled>Export Debug JSON</button>
+          <pre id="debugJson">{}</pre>
+        </article>
+      </section>
+    </main>
+
+    <canvas id="workingCanvas" hidden></canvas>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "otter-face-recognition-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "download:assets": "node scripts/download-assets.mjs",
+    "verify": "node --check server.js && node --check scripts/download-assets.mjs && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "onnxruntime-web": "^1.27.0"
+  }
+}
